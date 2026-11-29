@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 周路径 · ML Atlas</title>
+<meta name="description" content="20 周机器学习学习路径：每周核心概念、动手项目、自查三问，配数学按需补课与弃坑急救。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">LEARNING PATH · 20 WEEKS</div>
+      <h1>20 周，一周一个产出</h1>
+      <p>这条路线的核心不是「看完」，而是「做出来」：每周一个能跑出结果的小项目，三个自查问题。答不上就顺延，不跳过——跳过的那一周，会在第 10 周变成你放弃的理由。</p>
+    </div>
+  </section>
+
+  <!-- 摸底 -->
+  <section class="section" style="padding-top:22px">
+    <div class="wrap">
+      <div class="card quiz">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+          <div>
+            <div class="eyebrow">开始前 · 三分钟摸底</div>
+            <h2 style="font-size:22px;margin-top:8px">先算一下，你需要几周</h2>
+          </div>
+          <span class="mono small muted">不收集任何数据 · 只在本机计算</span>
+        </div>
+
+        <form id="quizForm">
+          <div class="quiz-row">
+            <div class="q">1 · 你的 Python 水平</div>
+            <div class="quiz-opts">
+              <label class="opt"><input type="radio" name="python" value="none">没写过</label>
+              <label class="opt"><input type="radio" name="python" value="some">会写脚本 / 用过 pandas</label>
+              <label class="opt"><input type="radio" name="python" value="good">熟练</label>
+            </div>
+          </div>
+          <div class="quiz-row">
+            <div class="q">2 · 看到 y = wx + b</div>
+            <div class="quiz-opts">
+              <label class="opt"><input type="radio" name="math" value="weak">有点发怵</label>
+              <label class="opt"><input type="radio" name="math" value="some">能看懂，但推不动</label>
+              <label class="opt"><input type="radio" name="math" value="ok">没问题</label>
+            </div>
+          </div>
+          <div class="quiz-row">
+            <div class="q">3 · 每周能投入的时间</div>
+            <div class="quiz-opts">
+              <label class="opt"><input type="radio" name="hours" value="low">少于 5 小时</label>
+              <label class="opt"><input type="radio" name="hours" value="mid">5–10 小时</label>
+              <label class="opt"><input type="radio" name="hours" value="high">10 小时以上</label>
+            </div>
+          </div>
+        </form>
+        <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 进度 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="card progress-bar">
+        <div style="flex:1;min-width:180px">
+          <div class="mono small muted" style="letter-spacing:.1em;margin-bottom:8px">YOUR PROGRESS · 保存在本机浏览器</div>
+          <div class="bar"><i id="barFill"></i></div>
+        </div>
+        <div class="progress-num" id="barNum"><b>0</b> / 20 周 · 0%</div>
+        <button class="btn btn-ghost btn-sm" id="resetProgress" type="button">清空</button>
+      </div>
+      <p class="small muted" style="margin:10px 2px 0">勾选只代表「三问都答上来了」。如果项目没跑通、产出没存档，先别勾。</p>
+    </div>
+  </section>
+
+  <!-- 20 周 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap" id="phaseHost"></div>
+  </section>
+
+  <!-- 数学补课 -->
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">数学策略</div>
+          <h2>不预修，卡到哪补到哪</h2>
+          <p>入门阶段不需要先啃完三门数学课。每补一次控制在 1–2 小时，够用就停；补完立刻回到代码里验证。</p>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table class="data">
+          <thead><tr><th>卡壳点</th><th>补什么</th><th>补多少</th></tr></thead>
+          <tbody id="mathTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 急救 -->
+  <section class="section" style="padding-top:10px" id="rescue">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">弃坑点急救</div>
+          <h2>你大概率会在这几个地方卡住</h2>
+          <p>这不是你不行，是路径本身有坡。坡在哪、怎么过，先看清楚再走。</p>
+        </div>
+      </div>
+      <div id="rescueHost"></div>
+    </div>
+  </section>
+
+  <!-- 仪式 -->
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="card card-pad" id="ritual" style="background:var(--dark);border-color:var(--dark-3);color:#dbe5ef">
+        <div class="eyebrow" style="color:#e0b25a">每周日 · 检查仪式</div>
+        <h2 style="color:#f5f8fb;font-size:26px;margin:10px 0 6px">三个问题，决定这一周算不算完成</h2>
+        <div class="grid-3" style="margin-top:22px">
+          <div>
+            <div class="mono" style="font-size:11px;color:#e0b25a;letter-spacing:.12em">QUESTION 01</div>
+            <p style="color:#e2eaf1;font-size:15px;margin:8px 0 0">本周概念，能用一个生活类比讲给外行听吗？</p>
+            <p style="color:#8fa0b1;font-size:12.5px;margin:6px 0 0">讲不通的地方，就是没懂的地方。</p>
+          </div>
+          <div>
+            <div class="mono" style="font-size:11px;color:#e0b25a;letter-spacing:.12em">QUESTION 02</div>
+            <p style="color:#e2eaf1;font-size:15px;margin:8px 0 0">项目代码，能脱离教程独立重写核心部分吗？</p>
+            <p style="color:#8fa0b1;font-size:12.5px;margin:6px 0 0">看着教程敲一遍，不等于会。</p>
+          </div>
+          <div>
+            <div class="mono" style="font-size:11px;color:#e0b25a;letter-spacing:.12em">QUESTION 03</div>
+            <p style="color:#e2eaf1;font-size:15px;margin:8px 0 0">本周产出（notebook / 报告）存档了吗？</p>
+            <p style="color:#8fa0b1;font-size:12.5px;margin:6px 0 0">没有存档 = 没有发生。第 12 周的作品集靠它。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>本路径面向入门与转型学习者。科研深造请以院校课程体系为准；转行就业受市场供需影响，完成路径不构成就业承诺。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="play.html">游乐场</a>
+      <a href="map.html">知识地图</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">医疗 / 金融 / 法律场景，以监管口径与官方规范为准。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/path.js?v=2"></script>
+</body>
+</html>

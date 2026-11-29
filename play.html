@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型游乐场 · ML Atlas</title>
+<meta name="description" content="10 个可以直接在浏览器里运行、调参、看效果的机器学习模型：线性回归、多项式回归、逻辑回归、KNN、决策树、随机森林、SVM、K-Means、PCA、GBDT。不装环境，拖滑块就出图。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="play-intro">
+        <div>
+          <div class="eyebrow">PLAYGROUND · 参数在你手里</div>
+          <h1>把模型当乐器，先弹后学</h1>
+          <p style="line-height:1.9;color:var(--ink-2);margin:0 0 10px">
+            这里的 10 个模型全部是<b>在浏览器里实时运行</b>的：拖动任何一个滑块，边界、误差、指标会立刻重新计算。
+            每个模型都配了多份数据集——同一套算法，喂不同的形状，谁强谁弱当场现形。
+            不需要装 Python，不需要下载数据，改完参数直接看效果。
+          </p>
+          <p class="small muted" style="margin:0">
+            参数如何对应到 sklearn：<a href="code.html">代码库</a>里有每个模型配套的 Python 脚本 ·
+            想知道「这个模型什么时候上场」，先看<a href="map.html">知识地图</a> ·
+            教程正文在<a href="learn.html">教程</a>。
+          </p>
+        </div>
+        <div>
+          <div class="side-title" style="font-size:12px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:10px">10 个模型 · 点击直达</div>
+          <div class="play-model-list" id="quickList" role="tablist" aria-label="模型快捷入口"></div>
+        </div>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="模型选择">
+        <button class="lab-tab" role="tab" data-tab="logreg" aria-controls="panel-logreg">01 · 逻辑回归</button>
+        <button class="lab-tab" role="tab" data-tab="knn" aria-controls="panel-knn">02 · K 近邻</button>
+        <button class="lab-tab" role="tab" data-tab="tree" aria-controls="panel-tree">03 · 决策树</button>
+        <button class="lab-tab" role="tab" data-tab="forest" aria-controls="panel-forest">04 · 随机森林</button>
+        <button class="lab-tab" role="tab" data-tab="svm" aria-controls="panel-svm">05 · SVM</button>
+        <button class="lab-tab" role="tab" data-tab="linreg" aria-controls="panel-linreg">06 · 线性回归</button>
+        <button class="lab-tab" role="tab" data-tab="poly" aria-controls="panel-poly">07 · 多项式回归</button>
+        <button class="lab-tab" role="tab" data-tab="gbdt" aria-controls="panel-gbdt">08 · GBDT</button>
+        <button class="lab-tab" role="tab" data-tab="kmeans" aria-controls="panel-kmeans">09 · K-Means</button>
+        <button class="lab-tab" role="tab" data-tab="pca" aria-controls="panel-pca">10 · PCA</button>
+      </div>
+
+      <div id="panels">
+        <div class="lab-panel" id="panel-logreg" role="tabpanel" hidden><div data-play-full="logreg"></div></div>
+        <div class="lab-panel" id="panel-knn" role="tabpanel" hidden><div data-play-full="knn"></div></div>
+        <div class="lab-panel" id="panel-tree" role="tabpanel" hidden><div data-play-full="tree"></div></div>
+        <div class="lab-panel" id="panel-forest" role="tabpanel" hidden><div data-play-full="forest"></div></div>
+        <div class="lab-panel" id="panel-svm" role="tabpanel" hidden><div data-play-full="svm"></div></div>
+        <div class="lab-panel" id="panel-linreg" role="tabpanel" hidden><div data-play-full="linreg"></div></div>
+        <div class="lab-panel" id="panel-poly" role="tabpanel" hidden><div data-play-full="poly"></div></div>
+        <div class="lab-panel" id="panel-gbdt" role="tabpanel" hidden><div data-play-full="gbdt"></div></div>
+        <div class="lab-panel" id="panel-kmeans" role="tabpanel" hidden><div data-play-full="kmeans"></div></div>
+        <div class="lab-panel" id="panel-pca" role="tabpanel" hidden><div data-play-full="pca"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:18px">
+    <div class="wrap grid-3">
+      <div class="card card-pad">
+        <div class="eyebrow">为什么自己写引擎</div>
+        <h3 style="font-size:17px;margin:8px 0">看得见的算法，看不见的黑盒</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">这里的每个模型都是手写的 JavaScript：损失怎么算、树怎么分裂、中心怎么挪，代码全部摊开。调库之前，先看见算法在动。</p>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">和实验室的区别</div>
+        <h3 style="font-size:17px;margin:8px 0">概念实验 vs 模型现场</h3>
+        <p class="small" style="color:var(--ink-2);margin:0"><a href="lab.html">实验室</a>讲过拟合、梯度下降这些<b>概念</b>；这里给每个<b>具体模型</b>配上完整参数面板和多数据集对比。两者互为印证。</p>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">站在开源的肩膀上</div>
+        <h3 style="font-size:17px;margin:8px 0">灵感来源与延伸阅读</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">交互式教学的做法参考了 TensorFlow Playground、Microsoft ML-For-Beginners 等开源项目，<a href="refs.html">参考项目页</a>里有完整清单和学习建议。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>游乐场为教学实现，算法经过简化，数值不代表真实业务表现。数据全部由确定性随机数生成，可复现。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="play.html">游乐场</a>
+      <a href="map.html">知识地图</a>
+      <a href="path.html">20 周路径</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">模型效果受数据与业务影响，本站不承诺任何指标。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/play.js?v=5"></script>
+<script src="data/curriculum.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var MODELS = window.Playground.MODELS;
+  var order = ["logreg", "knn", "tree", "forest", "svm", "linreg", "poly", "gbdt", "kmeans", "pca"];
+  var mounted = {};
+
+  var quick = document.getElementById("quickList");
+  quick.innerHTML = order.map(function (k) {
+    return '<button type="button" data-go="' + k + '" role="tab">' + MODELS[k].title + "</button>";
+  }).join("");
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".lab-tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".lab-panel"));
+
+  function activate(key) {
+    if (!MODELS[key]) key = "logreg";
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-tab") === key ? "true" : "false"); });
+    panels.forEach(function (p) {
+      var on = p.id === "panel-" + key;
+      p.classList.toggle("active", on);
+      p.hidden = !on;
+    });
+    quick.querySelectorAll("[data-go]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-go") === key ? "true" : "false");
+    });
+    if (!mounted[key]) {
+      var holder = document.querySelector("#panel-" + key + " [data-play-full]");
+      mounted[key] = window.Playground.mount(holder, key, { autostart: MODELS[key].kind === "iter" });
+    }
+    window.__pgs = mounted;   // 调试钩子：检查挂载实例状态（无副作用）
+    try { history.replaceState(null, "", "#" + key); } catch (e) { /* file:// 下可能被限制 */ }
+  }
+
+  tabs.forEach(function (t) { t.addEventListener("click", function () { activate(t.getAttribute("data-tab")); }); });
+  quick.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]");
+    if (!b) return;
+    activate(b.getAttribute("data-go"));
+    document.querySelector(".lab-tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  var initial = (location.hash || "").replace("#", "");
+  activate(MODELS[initial] ? initial : "logreg");
+})();
+</script>
+</body>
+</html>

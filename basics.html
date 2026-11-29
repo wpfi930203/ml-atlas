@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基础概念 · ML Atlas</title>
+<meta name="description" content="机器学习基础概念：监督/无监督/半监督/自监督/强化学习的区别，回归/分类/聚类/降维的任务类型，样本/特征/标签/损失/泛化/过拟合/泄漏/漂移等核心术语，一页讲清。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head" style="padding:34px 0 6px">
+    <div class="wrap">
+      <div class="eyebrow">FOUNDATIONS · 先看懂地图上的词</div>
+      <h1 style="margin:6px 0 10px;font-size:clamp(26px,3.4vw,36px)">基础概念：监督、无监督，到底在分什么</h1>
+      <p style="max-width:82ch">
+        学机器学习最卡人的不是公式，是词：监督、无监督、分类、回归、聚类、泛化、过拟合、泄漏……
+        这一页把最常混的 20 个词一次讲清，每个都配一个注塑车间的例子。读完再进教程，会顺很多。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin:0 0 6px">一、四种学习范式：区别只在「标签从哪来」</h2>
+      <p style="color:var(--ink-2);max-width:80ch;margin:0 0 14px">
+        机器学习不是一种方法，而是一大家族。分法有很多，最实用的一种是看<b>标签（答案）从哪来</b>。
+      </p>
+      <div class="fig-embed" data-fig="paradigm" style="margin:12px 0 18px"></div>
+
+      <div class="term-grid">
+        <div class="term">
+          <b>监督学习</b><small>Supervised Learning</small>
+          <p>数据里既有输入 x，也有答案 y。目标是学一个映射 f: x → y，让它在没见过的 x 上也能给出 y。</p>
+          <p class="ex">车间：3000 个模次的工艺参数 + 是否良品 → 预测新模次会不会不良。</p>
+          <p>代表：线性/逻辑回归、决策树、随机森林、SVM、XGBoost。对应第 3–6、13 周。</p>
+        </div>
+        <div class="term">
+          <b>无监督学习</b><small>Unsupervised Learning</small>
+          <p>只有 x，没有 y。目标不是「预测答案」，而是找结构：谁和谁像、数据主要往哪个方向变化、哪个点不正常。</p>
+          <p class="ex">车间：按工艺参数给模次分群，发现「稳定区 / 偏冷区 / 偏热区」三种生产状态。</p>
+          <p>代表：K-Means、层次聚类、PCA、异常检测。对应第 7、14 周。</p>
+        </div>
+        <div class="term">
+          <b>半监督学习</b><small>Semi-supervised</small>
+          <p>少量有标签 + 大量无标签。先用无标签数据学结构，再用少量标签校准；或用模型给无标签数据打「伪标签」。</p>
+          <p class="ex">车间：只有 200 个模次做过全检（有标签），其余 2800 个只有参数。想用上全部数据。</p>
+          <p>代价：伪标签会把模型自己的错误放大，必须有干净的验证集兜底。</p>
+        </div>
+        <div class="term">
+          <b>自监督学习</b><small>Self-supervised</small>
+          <p>没有人工标签，但可以从数据本身「造标签」：遮住一句话让模型猜、把图片切块让模型排序、对比同一张图的两个增强版本。</p>
+          <p class="ex">车间：用几十万张无标注缺陷图预训练特征，再拿 800 张有标注图微调。</p>
+          <p>它是大模型预训练的核心范式，第 16 周的迁移学习就建立在这之上。</p>
+        </div>
+        <div class="term">
+          <b>强化学习</b><small>Reinforcement Learning</small>
+          <p>没有现成答案，只有一个环境：做动作、拿奖励、改策略。目标是长期累积奖励最大，而不是单步预测准。</p>
+          <p class="ex">车间：注塑机调参智能体——每调一次模温/保压，看良率变化，逐步学出策略。</p>
+          <p>入门不要求掌握；先知道它和「监督学习」不是一回事即可。</p>
+        </div>
+      </div>
+
+      <table class="paradigm-table">
+        <thead><tr><th>范式</th><th>数据</th><th>目标</th><th>评价方式</th><th>车间例子</th></tr></thead>
+        <tbody>
+          <tr><td><b>监督</b></td><td>有 x 有 y</td><td>预测 y</td><td>与真实 y 比：MSE / 准确率 / F1</td><td>预测良品 / 尺寸偏差</td></tr>
+          <tr><td><b>无监督</b></td><td>只有 x</td><td>找结构</td><td>轮廓系数 / 方差解释率 / 业务可解释性</td><td>工艺状态分群、PCA 降维</td></tr>
+          <tr><td><b>自监督</b></td><td>只有 x（造标签）</td><td>学表示</td><td>下游任务微调后的指标</td><td>缺陷图预训练</td></tr>
+          <tr><td><b>强化</b></td><td>环境 + 奖励</td><td>学策略</td><td>累积奖励 / 收敛稳定性</td><td>工艺参数在线优化</td></tr>
+        </tbody>
+      </table>
+
+      <p style="color:var(--ink-2);max-width:82ch">
+        一句话记住：<b>监督学「答案」，无监督学「结构」，自监督学「表示」，强化学「策略」。</b>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin:0 0 6px">二、任务类型：不是算法名，是「输出长什么样」</h2>
+      <p style="color:var(--ink-2);max-width:80ch;margin:0 0 12px">
+        同一个算法可以做不同任务；决定任务的不是算法，而是<b>标签的类型</b>。
+      </p>
+      <table class="paradigm-table">
+        <thead><tr><th>任务</th><th>输出</th><th>标签</th><th>常用指标</th><th>车间例子</th><th>周次</th></tr></thead>
+        <tbody>
+          <tr><td><b>回归</b> Regression</td><td>连续数值</td><td>有</td><td>MSE / MAE / R²</td><td>尺寸偏差、日产量</td><td>3、9</td></tr>
+          <tr><td><b>分类</b> Classification</td><td>类别 / 概率</td><td>有</td><td>准确率 / P / R / F1 / AUC</td><td>良品 / 不良</td><td>4、5</td></tr>
+          <tr><td><b>聚类</b> Clustering</td><td>分组编号</td><td>无</td><td>轮廓系数 / 业务解释</td><td>工艺状态分群</td><td>7</td></tr>
+          <tr><td><b>降维</b> Dimensionality Reduction</td><td>低维坐标</td><td>无</td><td>方差解释率 / 重构误差</td><td>6 个工艺参数压到 2 维</td><td>7</td></tr>
+          <tr><td><b>异常检测</b> Anomaly Detection</td><td>异常分数</td><td>通常无 / 极少</td><td>提前量 / 误报率 / 召回</td><td>主轴振动预警</td><td>14</td></tr>
+          <tr><td><b>生成</b> Generation</td><td>新样本</td><td>无 / 自监督</td><td>人评 / FID 等</td><td>生成缺陷样本做增强</td><td>（选学）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin:0 0 6px">三、数据与评估：最容易混的八个词</h2>
+      <div class="fig-embed" data-fig="split3" style="margin:14px 0 18px"></div>
+      <div class="term-grid">
+        <div class="term"><b>样本 / 特征 / 标签</b><small>Sample / Feature / Label</small>
+          <p>一行 = 一个样本（一个模次）；一列输入 = 特征；答案 = 标签。</p>
+          <p class="ex">模次 1024：熔胶 236℃、模温 61℃、保压 74 MPa → 良品。</p></div>
+        <div class="term"><b>训练 / 验证 / 测试</b><small>Train / Valid / Test</small>
+          <p>训练拟合参数；验证选模型、调参、定阈值；测试只做最后一次评估。</p>
+          <p class="warn">在测试集上反复调参 = 提前看考卷，指标会虚高。</p></div>
+        <div class="term"><b>泛化</b><small>Generalization</small>
+          <p>在没见过的数据上表现好。训练集分数再高，也不代表泛化好。</p>
+          <p class="ex">在 3000 个历史模次上 99%，换一批原料后崩掉，就是泛化差。</p></div>
+        <div class="term"><b>过拟合 / 欠拟合</b><small>Overfit / Underfit</small>
+          <p>过拟合：训练很好、测试差，背了噪声。欠拟合：训练和测试都差，模型太简单。</p>
+          <p class="ex">树深 10 → 过拟合；树深 1 → 欠拟合；中间才是甜点。</p></div>
+        <div class="term"><b>偏差 / 方差</b><small>Bias / Variance</small>
+          <p>偏差 = 模型平均预测离真相多远；方差 = 换一批数据，模型预测抖多少。</p>
+          <p class="ex">直线拟合曲线 → 高偏差；深树 → 高方差。集成方法主要降方差。</p></div>
+        <div class="term"><b>iid 假设</b><small>Independent, Identically Distributed</small>
+          <p>训练和未来样本来自同一分布。模型有效性的隐形前提。</p>
+          <p class="warn">换供应商、换模具、季节变化，都会让这个假设松动。</p></div>
+        <div class="term"><b>数据泄漏</b><small>Leakage</small>
+          <p>把预测时拿不到的信息混进了特征，导致指标虚高、上线即崩。</p>
+          <p class="ex">用「返修记录」「最终检验结论」当特征；用全量数据算标准化参数。</p></div>
+        <div class="term"><b>分布漂移</b><small>Distribution Drift</small>
+          <p>输入分布（协变量漂移）或输入输出关系（概念漂移）变了。</p>
+          <p class="ex">换了 L5 批次，熔胶温度整体上移，PSI &gt; 0.25，需要重训或校准。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin:0 0 6px">四、模型与训练：另外八个词</h2>
+      <div class="term-grid">
+        <div class="term"><b>参数 / 超参数</b><small>Parameter / Hyperparameter</small>
+          <p>参数由训练学出来（权重、树的分裂点）；超参数由人来定（学习率、树深、k）。</p>
+          <p class="ex">w、b 是参数；η、λ、max_depth 是超参数。</p></div>
+        <div class="term"><b>损失 / 指标</b><small>Loss / Metric</small>
+          <p>损失是训练时优化的目标（可微）；指标是业务关心的结果（可解释）。二者不总一致。</p>
+          <p class="ex">训练用交叉熵，汇报用召回率 + 成本。</p></div>
+        <div class="term"><b>批量 / 轮次 / 学习率</b><small>Batch / Epoch / Learning Rate</small>
+          <p>每次用多少样本算梯度、把全量数据过几遍、每步走多远。</p>
+          <p class="ex">全量梯度下降 vs 小批量随机梯度下降；学习率太大直接发散。</p></div>
+        <div class="term"><b>正则化</b><small>Regularization</small>
+          <p>给模型加约束，压复杂度：L1 / L2 / 树深限制 / 早停 / Dropout。</p>
+          <p class="ex">λ 把高阶项压小；早停让树数由验证集决定。</p></div>
+        <div class="term"><b>交叉验证</b><small>Cross Validation</small>
+          <p>把训练集切成 k 折轮流验证，得到更稳的分数，用于选模型与调参。</p>
+          <p class="warn">时序数据要用「按时间滚动」的 CV，不能随机切。</p></div>
+        <div class="term"><b>类别不平衡</b><small>Class Imbalance</small>
+          <p>正例远少于负例，准确率失效；要看召回、F1、AUC，先调阈值再谈重采样。</p>
+          <p class="ex">不良率 7%：全判良品也有 85% 准确率。</p></div>
+        <div class="term"><b>阈值</b><small>Threshold</small>
+          <p>模型给概率，阈值给决策。按业务代价选，而不是默认 0.5。</p>
+          <p class="ex">漏一件赔 200，误杀一件 8 元 → 阈值应压低。</p></div>
+        <div class="term"><b>相关 ≠ 因果</b><small>Correlation ≠ Causation</small>
+          <p>模型学的是相关；「调了它结果会不会变」要靠实验（DOE / A/B）。</p>
+          <p class="warn">特征重要性高，不代表调这个参数能改善良率。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin:0 0 10px">五、十个高频误解</h2>
+      <div class="card card-pad">
+        <ol style="margin:0;line-height:2;padding-left:22px">
+          <li><b>准确率 95% 就是好模型</b> —— 类别不平衡时，全判多数类可能就有 85%。</li>
+          <li><b>训练集表现 = 模型能力</b> —— 只看测试/验证集。</li>
+          <li><b>测试集可以反复用来调参</b> —— 调一次就是一次泄漏。</li>
+          <li><b>特征越多越好</b> —— 噪声特征会稀释信号，还增加过拟合风险。</li>
+          <li><b>树模型不需要预处理</b> —— 缺失值、类别编码、异常值仍然要处理。</li>
+          <li><b>聚类出来的簇 = 真实类别</b> —— 簇是几何划分，需要人命名与验证。</li>
+          <li><b>相关就是因果</b> —— 模型不能替你做干预实验。</li>
+          <li><b>深度学习一定更强</b> —— 表格小数据上，树模型常常赢。</li>
+          <li><b>数据越多越好</b> —— 有偏、重复、泄漏的数据，越多越糟。</li>
+          <li><b>模型上线就结束了</b> —— 数据漂移会让它悄悄失效。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin:0 0 10px">六、拿到任务，三步选范式</h2>
+      <div class="card card-pad">
+        <p style="margin:0 0 10px"><b>第 1 步：有标签吗？</b>没有 → 无监督（聚类/降维/异常）；有 → 第 2 步。</p>
+        <p style="margin:0 0 10px"><b>第 2 步：标签是连续还是离散？</b>连续 → 回归；离散 → 分类。</p>
+        <p style="margin:0 0 10px"><b>第 3 步：预测时点拿得到这些特征和标签吗？</b>拿不到 → 重新定义标签，或做无监督。</p>
+        <p class="small muted" style="margin:8px 0 0">车间版：预测尺寸偏差（回归）→ 预测是否超差（分类，阈值可调）→ 没有标签就先分群找工艺窗口（聚类）→ 设备没有坏样本就做异常检测（无监督）。</p>
+      </div>
+      <p style="margin-top:16px;color:var(--ink-2)">
+        下一步：<a href="learn.html">进入 20 周教程</a>（第 1 周会把这里的范式放进车间场景讲透）·
+        <a href="map.html">在知识地图上看概念关系</a> ·
+        <a href="play.html">在游乐场里亲手试分类/回归/聚类</a>。
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>基础概念页用于建立共同语言；更完整的推导与工程细节在 20 周教程与代码库里。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础概念</a>
+      <a href="play.html">游乐场</a>
+      <a href="map.html">知识地图</a>
+      <a href="path.html">20 周路径</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">模型效果受数据与业务影响，本站不承诺任何指标。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/figures.js?v=3"></script>
+<script>
+  document.querySelectorAll("[data-fig]").forEach(function (el) {
+    var k = el.getAttribute("data-fig");
+    if (window.FIG) el.innerHTML = window.FIG(k);
+  });
+</script>
+</body>
+</html>

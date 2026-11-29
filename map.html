@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识地图 · ML Atlas</title>
+<meta name="description" content="39 个机器学习概念的可交互知识地图：按阶段筛选、按周高亮，点开任意节点看何时使用与常见误区。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">CONCEPT MAP · 全局观</div>
+      <h1>39 个概念，各就各位</h1>
+      <p>先别背算法。先看清楚：每个概念属于哪个阶段、解决哪类问题、和谁相邻。点开任意节点，看它「什么时候上场」以及「最容易踩的坑」。卡住的时候回到这张图，问自己：我的问题落在哪一格？</p>
+      <div class="map-legend">
+        <span><i style="background:#c9b78c"></i>全景骨架</span>
+        <span><i style="background:#8d9152"></i>数据分析</span>
+        <span><i style="background:#d06a3f"></i>监督学习</span>
+        <span><i style="background:#3b8d82"></i>无监督</span>
+        <span><i style="background:#5b8cba"></i>深度学习</span>
+        <span><i style="background:#d3a548"></i>评估与工程</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:26px">
+    <div class="wrap">
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div id="mapFilters" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+          <div class="spacer"></div>
+          <label class="sr-only" for="mapWeek">按周高亮</label>
+          <select id="mapWeek" aria-label="按周高亮概念"></select>
+          <label class="sr-only" for="mapSearch">搜索概念</label>
+          <input id="mapSearch" type="search" placeholder="搜索：过拟合 / PCA / 调参…" autocomplete="off">
+        </div>
+        <div class="map-body">
+          <div class="map-canvas-wrap">
+            <svg id="mapSvg" viewBox="0 0 1326 690" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <aside class="map-panel" id="mapPanel" aria-live="polite"></aside>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px">
+        <span class="map-hint mono small muted" id="mapCount"></span>
+        <span class="map-hint mono small muted">点击节点看：通俗解释 / 正式原理 / 输入输出 / 步骤 · 支持 Tab 键盘浏览</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 9 大谱系 · 42 模型图鉴（由附件数据合入） ============ -->
+  <section class="section" style="padding-top:34px" id="atlas">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">MODEL ATLAS · 9 大谱系 · 42 个模型</div>
+          <h2 style="margin:10px 0 8px">同一张地图，再看一层：42 个模型的全景图鉴</h2>
+          <p style="max-width:78ch">
+            上面按「阶段 × 任务」看概念，这里按<b>谱系</b>看模型：每个模型都有「一句话定位、通俗解释、正式原理、典型应用、优点与局限」。
+            点谱系色条或筛选按钮缩小范围，也可以直接搜模型名。
+          </p>
+        </div>
+      </div>
+      <div id="atlasRoot"></div>
+    </div>
+  </section>
+
+  <!-- 识别信号表 -->
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">识别信号表</div>
+          <h2>把手头的任务，映射到地图上的分支</h2>
+          <p>不要问「我该学哪个算法」，先问「我的数据长什么样、要解决什么」。识别信号 → 方法 → 地图节点。点任意一行，会在地图上定位。</p>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <div class="table-wrap">
+          <table class="data" id="signalTable">
+            <thead>
+              <tr><th>你看到的信号 / 场景</th><th>该走哪条分支</th><th>所属阶段</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 怎么用 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="grid-3">
+        <div class="card card-pad">
+          <div class="eyebrow">用法 01</div>
+          <h3 style="font-size:18px;margin:8px 0">先看列，再看行</h3>
+          <p class="small" style="color:var(--ink-2);margin:0">六个阶段是依赖顺序，不是并列专题。每一列内部的行，是同一条支线上的近亲（比如树 → 森林 → 梯度提升）。</p>
+        </div>
+        <div class="card card-pad">
+          <div class="eyebrow">用法 02</div>
+          <h3 style="font-size:18px;margin:8px 0">按周高亮，只学当周</h3>
+          <p class="small" style="color:var(--ink-2);margin:0">上方选「第 N 周」，非当周节点会自动淡出。一次只面对 4–6 个概念，是防止「学了就忘」的最有效办法。</p>
+        </div>
+        <div class="card card-pad">
+          <div class="eyebrow">用法 03</div>
+          <h3 style="font-size:18px;margin:8px 0">把结论写回节点</h3>
+          <p class="small" style="color:var(--ink-2);margin:0">每做完一个项目，回来在对应节点旁记一句「这个任务为什么选它」。地图上没挂任务的算法，学了也会忘。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>把算法挂到「任务类型 × 数据形态」的坐标上，是这张地图唯一想做的事。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="play.html">游乐场</a>
+      <a href="path.html">20 周路径</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">模型效果受数据与业务影响，本站不承诺任何指标。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="data/node-details.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/map.js?v=3"></script>
+<script src="data/model-atlas.js"></script>
+<script src="assets/js/atlas.js?v=2"></script>
+</body>
+</html>

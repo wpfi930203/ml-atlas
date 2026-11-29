@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 周教程 · ML Atlas</title>
+<meta name="description" content="从机器学习是什么到端到端上线：20 篇可以当书读的中文教程，每篇配交互演示、自测题与可运行代码，不用买书，打开就能学。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head" style="padding:34px 0 4px">
+    <div class="wrap">
+      <div class="eyebrow">LESSONS · 可以当书读</div>
+      <h1 style="margin:6px 0 8px;font-size:clamp(24px,3vw,32px)">20 周教程，按周读</h1>
+      <p style="max-width:80ch;margin:0">
+        每篇都是一章完整讲义：先讲清问题，再给直觉和公式，然后用<b>交互演示</b>亲手调参数，最后用自测题和可运行代码收口。
+        读法：读本周教程 → 在<a href="play.html">游乐场</a>玩对应模型 → 跑<a href="code.html">本周代码</a> → 去<a href="path.html">路径页</a>勾掉这周。<br>第一次来？先看 <a href="basics.html">基础概念</a>：监督 / 无监督 / 回归 / 分类一页讲清。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="wrap learn-layout">
+      <aside class="learn-side">
+        <p class="side-title">目录 · 20 周</p>
+        <nav class="learn-nav" id="lessonNav" aria-label="教程目录"></nav>
+      </aside>
+      <section id="lessonContent" aria-live="polite">
+        <noscript><p class="callout">教程需要启用 JavaScript 才能阅读。</p></noscript>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap grid-3">
+      <div class="card card-pad">
+        <div class="eyebrow">读法</div>
+        <h3 style="font-size:17px;margin:8px 0">先读，再玩，最后写</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">每篇 35~55 分钟。读完一节就停下来回答自测题；答不上来就回去重读那一段，不要靠翻页假装读完。</p>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">演示</div>
+        <h3 style="font-size:17px;margin:8px 0">文中嵌了可以跑的模型</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">带「交互演示」标记的段落是真实运行的模型，拖动滑块就能看到决策边界和指标变化，全部离线。</p>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">延伸</div>
+        <h3 style="font-size:17px;margin:8px 0">想读更多？</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">本站的结构参考了 TensorFlow Playground、ML-For-Beginners 等开源项目，<a href="refs.html">参考项目页</a>按「系统课程 / 从零实现 / 可视化」分好了类。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>教程为教学改写，示例数据经过简化。遇到与官方文档不一致处，以官方文档与监管口径为准。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="play.html">游乐场</a>
+      <a href="map.html">知识地图</a>
+      <a href="path.html">20 周路径</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">模型效果受数据与业务影响，本站不承诺任何指标。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/lessons.js"></script>
+<script src="data/quiz.js"></script>
+<script src="data/lectures.js"></script>
+<script src="data/curriculum.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/play.js?v=5"></script>
+<script src="assets/js/figures.js?v=3"></script>
+<script src="assets/js/learn.js"></script>
+</body>
+</html>

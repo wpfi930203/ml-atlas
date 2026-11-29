@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验室 · ML Atlas</title>
+<meta name="description" content="4 个纯浏览器交互实验：过拟合、梯度下降、K-Means、阈值与指标。不装环境，直接上手。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">LAB · 手感比公式先到</div>
+      <h1>四个实验，把概念摸一遍</h1>
+      <p>不装环境、不写代码，先在浏览器里把四件事玩明白：过拟合长什么样、梯度下降怎么下山、K-Means 怎么转、阈值如何改变精确率与召回率。玩完再去写 Python，你会知道自己调的是什么东西。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      <div class="lab-tabs" role="tablist" aria-label="实验选择">
+        <button class="lab-tab" role="tab" data-tab="of" aria-selected="true" aria-controls="panel-of">01 · 过拟合</button>
+        <button class="lab-tab" role="tab" data-tab="gd" aria-selected="false" aria-controls="panel-gd">02 · 梯度下降</button>
+        <button class="lab-tab" role="tab" data-tab="km" aria-selected="false" aria-controls="panel-km">03 · K-Means</button>
+        <button class="lab-tab" role="tab" data-tab="th" aria-selected="false" aria-controls="panel-th">04 · 阈值与指标</button>
+      </div>
+
+      <!-- ============ 过拟合 ============ -->
+      <div class="lab-panel active" id="panel-of" role="tabpanel" aria-label="过拟合实验">
+        <div class="card lab-grid">
+          <div class="lab-stage">
+            <canvas id="cvOverfit" height="420" aria-label="多项式拟合图：训练点、测试点与拟合曲线"></canvas>
+          </div>
+          <div class="lab-side">
+            <div>
+              <div class="eyebrow">EXPERIMENT 01</div>
+              <h3 style="margin-top:8px">模型越复杂，越好吗？</h3>
+              <p>蓝绿曲线是模型，红点是训练数据，金圈是它没见过的测试数据。把多项式次数从 1 拉到 12，看测试误差怎么先降后升。</p>
+            </div>
+            <div class="control">
+              <label for="ofDeg">多项式次数 <b id="ofDegVal">5</b></label>
+              <input id="ofDeg" type="range" min="1" max="12" step="1" value="5">
+            </div>
+            <div class="control">
+              <label for="ofNoise">噪声强度 <b id="ofNoiseVal">0.18</b></label>
+              <input id="ofNoise" type="range" min="0" max="0.4" step="0.02" value="0.18">
+            </div>
+            <div class="metrics">
+              <div class="metric"><div class="k">训练 MSE</div><div class="v" id="ofTrain">—</div></div>
+              <div class="metric"><div class="k">测试 MSE</div><div class="v" id="ofTest">—</div></div>
+              <div class="metric"><div class="k">差距</div><div class="v" id="ofGap">—</div></div>
+              <div class="metric"><div class="k">参照</div><div class="v" style="font-size:11px;line-height:1.35;padding-top:3px" id="ofBest">—</div></div>
+            </div>
+            <div class="callout" id="ofVerdict">拖动上面的滑块开始。</div>
+            <button class="btn btn-ghost btn-sm" id="ofResample" type="button" style="align-self:flex-start">重新采样数据</button>
+            <p class="small muted" style="margin:0">试试：次数 = 1（欠拟合）→ 4（刚好）→ 12（过拟合）。再点几次「重新采样」，注意测试误差最低的次数每次都不一样。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 梯度下降 ============ -->
+      <div class="lab-panel" id="panel-gd" role="tabpanel" aria-label="梯度下降实验" hidden>
+        <div class="card lab-grid">
+          <div class="lab-stage">
+            <canvas id="cvGd" height="420" aria-label="梯度下降拟合直线与损失曲线"></canvas>
+          </div>
+          <div class="lab-side">
+            <div>
+              <div class="eyebrow">EXPERIMENT 02</div>
+              <h3 style="margin-top:8px">下山，一步迈多大？</h3>
+              <p>模型从 w=0, b=0 出发，每次沿负梯度走一步。学习率就是步长：太小走不动，太大直接跨过谷底。</p>
+            </div>
+            <div class="control">
+              <label for="gdLr">学习率 <b id="gdLrVal">0.12</b></label>
+              <input id="gdLr" type="range" min="0" max="4" step="1" value="2">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" id="gdStep" type="button">单步</button>
+              <button class="btn btn-ghost btn-sm" id="gdPlay" type="button">自动播放</button>
+              <button class="btn btn-ghost btn-sm" id="gdReset" type="button">重置</button>
+            </div>
+            <div class="metrics">
+              <div class="metric"><div class="k">MSE</div><div class="v" id="gdMse">—</div></div>
+              <div class="metric"><div class="k">步数</div><div class="v" id="gdSteps">0</div></div>
+              <div class="metric"><div class="k">w（斜率）</div><div class="v" id="gdW">0.00</div></div>
+              <div class="metric"><div class="k">b（截距）</div><div class="v" id="gdB">0.00</div></div>
+            </div>
+            <div class="callout" id="gdNote">点「单步」或「自动播放」开始。</div>
+            <p class="small muted" style="margin:0">试试：学习率 0.12 正常收敛 → 0.80 观察发散。再看右上角 loss 曲线：正常应该单调下降并变平。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ K-Means ============ -->
+      <div class="lab-panel" id="panel-km" role="tabpanel" aria-label="K-Means 实验" hidden>
+        <div class="card lab-grid">
+          <div class="lab-stage">
+            <canvas id="cvKm" height="420" aria-label="K-Means 聚类散点图"></canvas>
+          </div>
+          <div class="lab-side">
+            <div>
+              <div class="eyebrow">EXPERIMENT 03</div>
+              <h3 style="margin-top:8px">没有标签，怎么分组？</h3>
+              <p>先随机撒 K 个中心，然后反复做两件事：把每个点分给最近的中心、把中心挪到成员的平均位置。点画布可以自己加点。</p>
+            </div>
+            <div class="control">
+              <label for="kmK">簇数 K <b id="kmKVal">3</b></label>
+              <input id="kmK" type="range" min="2" max="6" step="1" value="3">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" id="kmStep" type="button">单步</button>
+              <button class="btn btn-ghost btn-sm" id="kmRun" type="button">跑 10 步</button>
+              <button class="btn btn-ghost btn-sm" id="kmReset" type="button">重新生成</button>
+            </div>
+            <div class="metrics">
+              <div class="metric"><div class="k">K</div><div class="v" id="kmKv">3</div></div>
+              <div class="metric"><div class="k">迭代</div><div class="v" id="kmIter">0</div></div>
+              <div class="metric"><div class="k">簇内平方和</div><div class="v" id="kmInertia">—</div></div>
+            </div>
+            <div class="callout" id="kmNote">点「单步」开始。</div>
+            <p class="small muted" style="margin:0">试试：点「重新生成」几次，同样的数据、同样的 K，结果会不一样——这就是随机初始化的影响。再把 K 调到 6，观察簇内平方和必然变小，但分组未必更有意义。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 阈值与指标 ============ -->
+      <div class="lab-panel" id="panel-th" role="tabpanel" aria-label="阈值与指标实验" hidden>
+        <div class="card lab-grid">
+          <div class="lab-stage">
+            <canvas id="cvTh" height="420" aria-label="正负样本分数分布、阈值线与 ROC 曲线"></canvas>
+          </div>
+          <div class="lab-side">
+            <div>
+              <div class="eyebrow">EXPERIMENT 04</div>
+              <h3 style="margin-top:8px">准确率 95%，可能毫无用处</h3>
+              <p>模型输出的是概率，阈值决定「多大概率才报出来」。上方是正例，下方是负例；拖动阈值，看精确率与召回率怎么互相拉扯。</p>
+            </div>
+            <div class="control">
+              <label for="thT">判定阈值 <b id="thTVal">0.50</b></label>
+              <input id="thT" type="range" min="0" max="100" step="1" value="50">
+            </div>
+            <div class="control">
+              <label for="thP">正例占比 <b id="thPVal">35%</b></label>
+              <input id="thP" type="range" min="5" max="50" step="1" value="35">
+            </div>
+            <div class="metrics">
+              <div class="metric"><div class="k">精确率</div><div class="v" id="thPrec">—</div></div>
+              <div class="metric"><div class="k">召回率</div><div class="v" id="thRec">—</div></div>
+              <div class="metric"><div class="k">F1</div><div class="v" id="thF1">—</div></div>
+              <div class="metric"><div class="k">准确率</div><div class="v" id="thAcc">—</div></div>
+            </div>
+            <p class="small muted" style="margin:0" id="thCM">—</p>
+            <div class="metrics">
+              <div class="metric bad"><div class="k">全判多数类的准确率</div><div class="v" id="thBase">—</div></div>
+            </div>
+            <div class="callout" id="thNote">拖动阈值开始。</div>
+            <p class="small muted" style="margin:0">试试：把正例占比拉到 5%，再把阈值拉到 0.6——准确率看着很高，但召回率几乎为 0。这就是「不平衡数据里只看准确率」的陷阱。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap grid-3">
+      <div class="card card-pad">
+        <div class="eyebrow">为什么是这四个</div>
+        <h3 style="font-size:17px;margin:8px 0">它们覆盖了 80% 的入门困惑</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">过拟合、梯度下降、聚类、评估——四个实验对应四类最常见的「看懂了但没真懂」。玩过再回去看公式，感受完全不同。</p>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">和代码的关系</div>
+        <h3 style="font-size:17px;margin:8px 0">实验里的每个量，代码里都有</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">MSE、学习率、K、阈值——在 <a href="code.html">20 份 Python 代码</a>里都能找到对应的参数和打印输出。先在这里建立手感，再去调库。</p>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">全部离线</div>
+        <h3 style="font-size:17px;margin:8px 0">没有 CDN，没有后端</h3>
+        <p class="small" style="color:var(--ink-2);margin:0">所有计算都在你的浏览器里完成，打开文件就能用。断网、没装 Python，也不影响理解概念。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>实验用于建立直觉，数值经过简化，不代表真实业务数据上的表现。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="play.html">游乐场</a>
+      <a href="map.html">知识地图</a>
+      <a href="path.html">20 周路径</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">模型效果受数据与业务影响，本站不承诺任何指标。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/lab.js"></script>
+</body>
+</html>

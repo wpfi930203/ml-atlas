@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源参考项目 · ML Atlas</title>
+<meta name="description" content="值得参考的开源机器学习项目：TensorFlow Playground、ML-For-Beginners、ML-From-Scratch、mlcourse.ai、动手学深度学习等，按用途分类并说明怎么用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f7f3ea' stroke='%231a222c' stroke-width='2'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23bf4f28'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%231a222c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="ML Atlas 首页">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="learn.html">教程</a>
+      <a href="basics.html">基础</a>
+      <a href="map.html">地图</a>
+      <a href="path.html">20 周</a>
+      <a href="play.html">游乐场</a>
+      <a href="lab.html">实验室</a>
+      <a href="code.html">代码</a>
+    </nav>
+    <a class="nav-progress" href="path.html" data-nav-progress aria-label="学习进度"></a>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">OPEN SOURCE · 站在开源的肩膀上</div>
+      <h1 style="margin:8px 0 12px">参考与延伸：值得读的开源项目</h1>
+      <p style="max-width:76ch">
+        本站不是凭空长出来的：交互方式、20 周结构、从零实现的代码风格，都参考了下面这些公开项目。
+        把它们按「用途」分好类，并写清楚<b>每个项目适合谁、我们借鉴了什么</b>——比再收藏 20 个链接有用。
+      </p>
+      <p class="small muted" style="margin-top:10px">以下链接指向 GitHub 等外部站点，需要联网访问。项目内容与许可证以其官方页面为准。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px">
+    <div class="wrap">
+
+      <div class="ref-group">
+        <h3>一、交互式学习与可视化（本站游乐场的直接灵感）</h3>
+        <div class="ref-grid">
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/tensorflow/playground" target="_blank" rel="noopener">TensorFlow Playground</a></h4><span class="chip solid">交互式</span></div>
+            <p class="ref-why">在浏览器里训练小型神经网络，实时看到决策边界随层数、学习率、正则化变化。本站 <a href="play.html">模型游乐场</a> 的「滑块 + 实时边界 + 多数据集」交互范式直接参考了它，只是把神经网络换成了十个经典模型。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://distill.pub/" target="_blank" rel="noopener">Distill</a></h4><span class="chip solid">可视化论文</span></div>
+            <p class="ref-why">用交互图形讲清概念（如「为什么动量有效」「特征可视化」）。写教程时「先给图、再给公式」的取舍，受它影响很大。适合在学完基础后挑感兴趣的篇目精读。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://playground.tensorflow.org/" target="_blank" rel="noopener">Playground 在线版</a></h4><span class="chip solid">免安装</span></div>
+            <p class="ref-why">TensorFlow Playground 的在线版本，打开即用。配合本站第 5 周的「树与集成」一起看，能直观对比「线性模型 / 树 / 神经网络」三种边界的形状差异。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h3>二、系统课程（想再系统刷一遍时用）</h3>
+        <div class="ref-grid">
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/microsoft/ML-For-Beginners" target="_blank" rel="noopener">microsoft/ML-For-Beginners</a></h4><span class="chip solid">12 周 · 24 课</span></div>
+            <p class="ref-why">微软开源的 12 周入门课程，每课配测验、作业和项目。本站的周节奏与「每周自查」结构参考了它；区别是我们把讲义浓缩成中文单页，并把模型做成可在网页运行的演示。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/Yorko/mlcourse.ai" target="_blank" rel="noopener">Yorko/mlcourse.ai</a></h4><span class="chip solid">开放课程</span></div>
+            <p class="ref-why">Open Machine Learning Course：从 EDA 到文本、时序的完整课程，含 notebook 与作业。适合在完成本站 12 周后，用它做「系统补课 + 作业驱动」的第二轮。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/d2l-ai/d2l-zh" target="_blank" rel="noopener">d2l-ai/d2l-zh 动手学深度学习</a></h4><span class="chip solid">中文 · 深度学习</span></div>
+            <p class="ref-why">李沐团队的《动手学深度学习》中文版，代码与讲解并重。本站第 12 周推荐的三条深入路线里，「深度学习」这条建议直接以它为教材。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn</a></h4><span class="chip solid">微课程</span></div>
+            <p class="ref-why">按主题拆成 3~4 小时的微课程（Pandas、特征工程、模型解释），每个都有可运行的 notebook。适合用来补某一项具体技能，而不是从头刷。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h3>三、从零实现（看懂算法内部）</h3>
+        <div class="ref-grid">
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/eriklindernoren/ML-From-Scratch" target="_blank" rel="noopener">eriklindernoren/ML-From-Scratch</a></h4><span class="chip solid">纯 NumPy</span></div>
+            <p class="ref-why">用 NumPy 从零实现几十种算法（线性回归、SVM、决策树、K-Means……）。本站第 3 周「手写梯度下降」与第 7 周「手写 K-Means」的写法参考了它的组织方式：算法与公式一一对应。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://scikit-learn.org/stable/auto_examples/index.html" target="_blank" rel="noopener">scikit-learn 官方示例库</a></h4><span class="chip solid">API 范本</span></div>
+            <p class="ref-why">每个算法都有可复现的示例与参数说明。本站 <a href="code.html">20 份 Python 代码</a> 的 API 风格（Pipeline、train_test_split、cross_val_score）以它为准；遇到参数疑问，先查这里。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/ageron/handson-ml3" target="_blank" rel="noopener">ageron/handson-ml3</a></h4><span class="chip solid">notebook 教材</span></div>
+            <p class="ref-why">《Hands-On Machine Learning》第三版配套 notebook，覆盖从线性模型到 Transformer 的完整链路。适合作为「读完本站后的第二本系统书」。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h3>四、工程与上线（第 11 周的延伸）</h3>
+        <div class="ref-grid">
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/GokuMohandas/Made-With-ML" target="_blank" rel="noopener">GokuMohandas/Made-With-ML</a></h4><span class="chip solid">MLOps</span></div>
+            <p class="ref-why">从数据版本、实验追踪到模型服务与监控的完整工程教程。本站第 11 周只讲了持久化、PSI 与监控的「最小常识」，想真上线一个服务，从这里继续。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/datawhalechina/pumpkin-book" target="_blank" rel="noopener">datawhalechina/pumpkin-book 南瓜书</a></h4><span class="chip solid">中文 · 推导</span></div>
+            <p class="ref-why">对《机器学习》（西瓜书）中公式的逐条推导，中文社区口碑很好。数学卡壳时用它补推导，比硬啃原书高效。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/datawhalechina" target="_blank" rel="noopener">Datawhale 开源学习社区</a></h4><span class="chip solid">中文社区</span></div>
+            <p class="ref-why">组织开源学习小组与中文教程（数据分析、机器学习、大模型）。适合找一个「有人一起学、有截止日期」的组队环境——对抗弃坑最有效的手段之一。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h3>五、制造业专题（本站案例的参考）</h3>
+        <div class="ref-grid">
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/airtlab/machine-learning-for-quality-prediction-in-plastic-injection-molding" target="_blank" rel="noopener">注塑质量预测（airtlab）</a></h4><span class="chip solid">注塑</span></div>
+            <p class="ref-why">用工艺参数（模温、保压、冷却）预测注塑件质量的完整示例。本站 20 周的「注塑良率」案例与它字段同源，数据为合成，便于离线复现。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/upinderpalsingh/Injection-moulding-AI" target="_blank" rel="noopener">Injection-moulding-AI</a></h4><span class="chip solid">注塑</span></div>
+            <p class="ref-why">注塑工艺参数与缺陷的建模尝试。适合对照第 5–6 周的特征工程与第 15 周的工艺归因，看别人怎么把「工艺常识」变成列。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/muk0644/industrial-anomaly-detector-of-rotating-machinery-with-deep-learning" target="_blank" rel="noopener">旋转机械异常检测（LSTM-AE）</a></h4><span class="chip solid">预测性维护</span></div>
+            <p class="ref-why">用无监督 LSTM 自编码器在 NASA IMS 轴承数据上做早期故障检测。本站第 14 周先讲可解释的 z 分数基线，再把它作为进阶替代方案。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/SohamS7S/smart-factory-ai" target="_blank" rel="noopener">smart-factory-ai</a></h4><span class="chip solid">质检</span></div>
+            <p class="ref-why">制造业质检 + 异常检测的端到端小项目，可对照第 10 周的端到端流程与第 16 周的视觉检测约束清单。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://github.com/tayyabrehman96/XAI-PdMNet-Bench-Industry-5.0" target="_blank" rel="noopener">XAI-PdMNet-Bench</a></h4><span class="chip solid">可解释 PdM</span></div>
+            <p class="ref-why">把可解释性（XAI）与预测性维护结合，并强调防泄漏的基准设计。与本站第 15 周「解释提假设、实验验假设」一致。</p>
+          </div>
+          <div class="card ref-card">
+            <div class="ref-top"><h4><a href="https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset" target="_blank" rel="noopener">UCI AI4I 2020 Predictive Maintenance</a></h4><span class="chip solid">公开数据集</span></div>
+            <p class="ref-why">1 万条带「机器故障」标签的工业数据（温度、转速、扭矩、刀具磨损）。想把手上的合成案例换成真实数据，从这份开始最省事。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <div class="ref-group">
+        <h3>六、按周索引：学到哪，查哪</h3>
+        <p class="small muted" style="margin:0 0 10px">每个周次配两个最对口的开源资源；先读本站讲义，再点开对应章节补深度。</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th style="width:110px">周次</th><th>对照阅读</th><th>工具 / 数据</th></tr></thead>
+            <tbody>
+              <tr><td><b>1 范式</b></td><td><a href="https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction" target="_blank" rel="noopener">ML-For-Beginners 第 1–4 课</a></td><td><a href="https://scikit-learn.org/stable/supervised_learning.html" target="_blank" rel="noopener">scikit-learn 监督学习</a></td></tr>
+              <tr><td><b>2 数据</b></td><td><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener">pandas 缺失数据</a></td><td><a href="https://github.com/cleanlab/cleanlab" target="_blank" rel="noopener">cleanlab 标签错误</a></td></tr>
+              <tr><td><b>3 线性回归</b></td><td><a href="https://mml-book.github.io/" target="_blank" rel="noopener">Mathematics for ML</a></td><td><a href="https://scikit-learn.org/stable/modules/linear_model.html" target="_blank" rel="noopener">sklearn 线性模型</a></td></tr>
+              <tr><td><b>4 逻辑回归</b></td><td><a href="https://github.com/scikit-learn-contrib/imbalanced-learn" target="_blank" rel="noopener">imbalanced-learn</a></td><td><a href="https://scikit-learn.org/stable/modules/calibration.html" target="_blank" rel="noopener">概率校准</a></td></tr>
+              <tr><td><b>5 树与集成</b></td><td><a href="https://scikit-learn.org/stable/modules/ensemble.html" target="_blank" rel="noopener">sklearn 集成</a></td><td><a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html" target="_blank" rel="noopener">XGBoost 原理</a></td></tr>
+              <tr><td><b>6 特征工程</b></td><td><a href="https://github.com/scikit-learn-contrib/category_encoders" target="_blank" rel="noopener">category_encoders</a></td><td><a href="https://www.kaggle.com/learn/feature-engineering" target="_blank" rel="noopener">Kaggle 特征工程</a></td></tr>
+              <tr><td><b>7 聚类降维</b></td><td><a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">sklearn 聚类</a></td><td><a href="https://scikit-learn.org/stable/modules/decomposition.html" target="_blank" rel="noopener">sklearn 降维</a></td></tr>
+              <tr><td><b>8 NLP</b></td><td><a href="https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html" target="_blank" rel="noopener">sklearn 文本教程</a></td><td><a href="https://zh.d2l.ai/chapter_natural-language-processing-pretraining/index.html" target="_blank" rel="noopener">D2L 预训练</a></td></tr>
+              <tr><td><b>9 时序</b></td><td><a href="https://github.com/sktime/sktime" target="_blank" rel="noopener">sktime</a></td><td><a href="https://github.com/blue-yonder/tsfresh" target="_blank" rel="noopener">tsfresh</a></td></tr>
+              <tr><td><b>10 端到端</b></td><td><a href="https://scikit-learn.org/stable/model_persistence.html" target="_blank" rel="noopener">模型持久化</a></td><td><a href="https://github.com/full-stack-deep-learning/fsdl-text-recognizer-2022-labs" target="_blank" rel="noopener">FSDL 全栈课</a></td></tr>
+              <tr><td><b>11 上线</b></td><td><a href="https://github.com/evidentlyai/evidently" target="_blank" rel="noopener">Evidently 监控</a></td><td><a href="https://github.com/GokuMohandas/Made-With-ML" target="_blank" rel="noopener">Made-With-ML</a></td></tr>
+              <tr><td><b>12 复盘</b></td><td><a href="https://github.com/fastai/fastbook" target="_blank" rel="noopener">fastbook</a></td><td><a href="https://github.com/christophm/interpretable-ml-book" target="_blank" rel="noopener">Interpretable ML</a></td></tr>
+              <tr><td><b>13 调参</b></td><td><a href="https://github.com/optuna/optuna" target="_blank" rel="noopener">Optuna</a></td><td><a href="https://scikit-learn.org/stable/modules/ensemble.html#histogram-based-gradient-boosting" target="_blank" rel="noopener">HGB 文档</a></td></tr>
+              <tr><td><b>14 预测维护</b></td><td><a href="https://github.com/yzhao062/pyod" target="_blank" rel="noopener">PyOD</a></td><td><a href="https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/" target="_blank" rel="noopener">NASA C-MAPSS</a></td></tr>
+              <tr><td><b>15 可解释</b></td><td><a href="https://github.com/shap/shap" target="_blank" rel="noopener">SHAP</a></td><td><a href="https://github.com/py-why/dowhy" target="_blank" rel="noopener">DoWhy 因果</a></td></tr>
+              <tr><td><b>16 视觉</b></td><td><a href="https://www.mvtec.com/company/research/datasets/mvtec-ad" target="_blank" rel="noopener">MVTec AD</a></td><td><a href="https://zh.d2l.ai/chapter_computer-vision/index.html" target="_blank" rel="noopener">D2L 计算机视觉</a></td></tr>
+            
+              <tr><td><b>17 多步预测</b></td><td><a href="https://github.com/Nixtla/mlforecast" target="_blank" rel="noopener">Nixtla mlforecast</a></td><td><a href="https://github.com/unit8co/darts" target="_blank" rel="noopener">Darts</a></td></tr>
+              <tr><td><b>18 因果推断</b></td><td><a href="https://github.com/py-why/dowhy" target="_blank" rel="noopener">DoWhy</a></td><td><a href="https://github.com/py-why/econml" target="_blank" rel="noopener">EconML</a></td></tr>
+              <tr><td><b>19 深度学习</b></td><td><a href="https://zh.d2l.ai/chapter_multilayer-perceptrons/index.html" target="_blank" rel="noopener">D2L 多层感知机</a></td><td><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">PyTorch 教程</a></td></tr>
+              <tr><td><b>20 部署</b></td><td><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime</a></td><td><a href="https://github.com/bentoml/BentoML" target="_blank" rel="noopener">BentoML</a> · <a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener">MLflow</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">工具库：<a href="https://github.com/scikit-learn-contrib/imbalanced-learn" target="_blank" rel="noopener">imbalanced-learn</a> · <a href="https://github.com/scikit-learn-contrib/category_encoders" target="_blank" rel="noopener">category_encoders</a> · <a href="https://github.com/optuna/optuna" target="_blank" rel="noopener">Optuna</a> · <a href="https://github.com/blue-yonder/tsfresh" target="_blank" rel="noopener">tsfresh</a> · <a href="https://github.com/sktime/sktime" target="_blank" rel="noopener">sktime</a> · <a href="https://github.com/yzhao062/pyod" target="_blank" rel="noopener">PyOD</a> · <a href="https://github.com/shap/shap" target="_blank" rel="noopener">SHAP</a> · <a href="https://github.com/py-why/dowhy" target="_blank" rel="noopener">DoWhy</a> · <a href="https://github.com/cleanlab/cleanlab" target="_blank" rel="noopener">cleanlab</a> · <a href="https://github.com/evidentlyai/evidently" target="_blank" rel="noopener">Evidently</a> · <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime</a> · <a href="https://github.com/bentoml/BentoML" target="_blank" rel="noopener">BentoML</a> · <a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener">MLflow</a></p>
+      </div>
+
+      <div class="ref-group">
+        <h3>七、怎么用这些资源，而不是收藏吃灰</h3>
+        <div class="card card-pad" style="margin-top:4px">
+          <p style="margin:0 0 10px;line-height:1.9">先明确你现在缺的是哪一类，再只取一类：</p>
+          <ul style="margin:0;line-height:1.95;padding-left:22px">
+            <li><b>缺结构</b> → 用本站 20 周教程 + 路径页，先跑完一轮，不要同时开三个课程。</li>
+            <li><b>缺手感</b> → 在游乐场里把每个模型玩 10 分钟，比看三篇推导有效。</li>
+            <li><b>缺深度</b> → 挑 ML-From-Scratch 的一个算法，手敲一遍，再对照本站第 3/7 周。</li>
+            <li><b>缺项目</b> → 用 Kaggle Learn 的数据集，按第 10 周的端到端流程做一遍，产出 README。</li>
+            <li><b>要上线</b> → 第 11 周之后接 Made-With-ML，把「模型」变成「服务」。</li>
+          </ul>
+          <p class="small muted" style="margin:12px 0 0">一个经验法则：每读一个外部项目，就在本站对应周次的代码里改一个参数、跑一遍。<b>没有产出的阅读，一周后基本忘光。</b></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="index.html" style="margin-bottom:12px">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-text"><b>ML ATLAS</b><small>机器学习学习地图</small></span>
+      </a>
+      <p>以上项目版权归各自作者所有，本站仅作学习索引与借鉴说明，不镜像其内容。</p>
+    </div>
+    <div class="links">
+      <a href="learn.html">教程</a>
+      <a href="play.html">游乐场</a>
+      <a href="map.html">知识地图</a>
+      <a href="path.html">20 周路径</a>
+      <a href="code.html">代码库</a>
+      <a href="refs.html">开源参考</a>
+    </div>
+    <div class="links">
+      <span class="muted small">外部链接需要联网；离线时本站其余功能不受影响。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
