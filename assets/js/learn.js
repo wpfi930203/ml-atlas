@@ -37,6 +37,16 @@
       '<p class="small muted" style="margin:12px 4px 0">已读 <b>' + doneCount() + "</b> / " + ids.length + " 篇 · 进度存在本机</p>";
   }
 
+  const ATLAS_CATS = {"1":"神经网络","2":"异常值处理","3":"参数估计","4":"归一化","5":"模型评估","6":"信息论","7":"正则化","8":"损失函数","9":"核方法","10":"时间序列","11":"数据预处理","12":"强化学习","13":"回归","14":"分类","15":"集成","16":"概率分布","17":"统计检验","18":"特征选择","19":"降维","20":"优化","21":"聚类"};
+  const ATLAS_WEEK = {"1":[1,16],"2":[2,4,11],"3":[13],"4":[5,14,8],"5":[9,14,15],"6":[18,6],"7":[19,21],"8":[14,10],"9":[10,17],"10":[11,14],"11":[5,20],"12":[5,20],"13":[15,7],"14":[2,14],"15":[7,18],"16":[1],"17":[10],"18":[17],"19":[1,20],"20":[5,11]};
+  function atlasHTML(week) {
+    const ids = ATLAS_WEEK[week] || [];
+    if (!ids.length) return "";
+    return '<aside class="lesson-atlas"><b>199 算法图谱</b><span>这一周牵涉的算法分支：</span><div class="lesson-atlas-links">' +
+      ids.map(n => '<a href="algorithms.html#cat-' + n + '">' + String(n).padStart(2, "0") + " " + ATLAS_CATS[n] + "</a>").join("") +
+      '<a href="algorithms.html">全部 199 项 →</a></div></aside>';
+  }
+
   function quizHTML(qs) {
     if (!qs.length) return "";
     return '<section class="quiz" id="quiz">' +
@@ -79,6 +89,7 @@
       '<span>配套代码：<a href="code.html#week-' + l.week + '">week' + String(l.week).padStart(2, "0") + ".py</a></span>" +
       "</div></header>" +
       '<div class="lesson-body">' + l.html + "</div>" +
+      atlasHTML(l.week) +
       quizHTML(Q[id] || []) +
       '<div class="lesson-actions">' +
       '<button class="btn btn-sm" type="button" data-mark>' + (done ? "已读 ✓（点击取消）" : "标记为已读 ✓") + "</button>" +

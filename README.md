@@ -20,6 +20,7 @@
 | `basics.html` | **基础概念**：监督/无监督/半监督/自监督/强化，回归/分类/聚类，20 个高频词各配车间例子 |
 | `learn.html` | **20 篇完整教程**：漫画对白 + 概念卡插图 + 正式定义 + 手算 + 车间数据 + 深入一层 + 自测 |
 | `play.html` | **10 个模型游乐场**：在线训练、调参、实时看边界与指标 |
+| `algorithms.html` | **199 算法图谱**：左侧 12 支方法与工具、右侧 9 支模型与算法；每条含正式教材、通俗解释、Canvas 交互试验场、Python 参考代码，并标出对应周次、可跳转站内游乐场与代码库 |
 | `map.html` | 39 个概念的知识地图（点开看通俗解释、正式原理、输入/输出、步骤）+ **9 大谱系 × 42 模型图鉴**（每张卡片配原理 SVG，点击弹出大图与正式/通俗/应用/优劣/对比，可筛选、可搜索） |
 | `path.html` | 20 周路径（基础 12 + 进阶 4 + 专题 4）、进度勾选、摸底测算、弃坑急救 |
 | `lab.html` | 过拟合 / 梯度下降 / K-Means / 阈值指标 4 个概念实验 |
@@ -59,6 +60,8 @@ for f in code/week*.py; do python "$f"; done
 ```bash
 python tools/build_code_bundle.py   # code/*.py  → data/code-samples.js
 node tools/build_lessons.mjs        # lessons/*.md → data/lessons.js
+node tools/build_lectures.mjs <讲义.md>            # 20 周讲义 → data/lectures.js
+node tools/build_atlas199.mjs <199算法资料包目录>  # 21 支/199 项 → data/algorithms.js 等
 ```
 
 ---
@@ -146,7 +149,7 @@ node tools/build_lectures.mjs <讲义.md 路径>
 
 ```
 .
-├── index.html / basics.html / learn.html / play.html / map.html / path.html / lab.html / code.html / refs.html
+├── index.html / basics.html / learn.html / play.html / map.html / algorithms.html / path.html / lab.html / code.html / refs.html
 ├── lessons/                   20 篇教程 Markdown 源文件
 ├── assets/
 │   ├── css/site.css           设计系统 + 教程/游乐场/漫画样式
@@ -155,6 +158,8 @@ node tools/build_lectures.mjs <讲义.md 路径>
 │       ├── learn.js           教程渲染、内嵌演示、自测判分
 │       ├── figures.js         10 张 SVG 概念卡插图
 │       ├── play.js            游乐场引擎 + 10 个模型
+│       ├── algorithms.js      199 算法图谱：分类/搜索/详情/试验场联动
+│       ├── pg199.js           19 类 Canvas 仿真引擎（来自 199 图谱资料包）
 │       ├── atlas.js           42 模型图鉴：谱系光谱、筛选、搜索、展开
 │       ├── map.js / path.js / lab.js / code.js
 ├── data/

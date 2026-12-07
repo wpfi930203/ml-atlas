@@ -2,6 +2,8 @@
 (function () {
   const M = window.ML;
   const CODE = window.ML_CODE || {};
+  const ATLAS = window.ML_ATLAS_CODE || {};
+  const ALL = Object.assign({}, CODE, ATLAS);
   const state = { key: "week01" };
 
   const KW = new Set([
@@ -84,7 +86,7 @@
       key: "week" + String(w.n).padStart(2, "0"),
       label: w.title,
       num: String(w.n).padStart(2, "0"),
-    })).concat([{ key: "mfg_data", label: "制造业数据生成器", num: "MFG" }]).concat([{ key: "mlkit", label: "公共工具模块", num: "UT" }]);
+    })).concat([{ key: "mfg_data", label: "制造业数据生成器", num: "MFG" }]).concat([{ key: "mlkit", label: "公共工具模块", num: "UT" }]).concat(Object.keys(ATLAS).map(k => ({ key: k, label: ATLAS[k].title, num: "图" })));
   }
 
   function renderNav() {
@@ -104,29 +106,37 @@
   }
 
   function select(key) {
-    if (!CODE[key]) key = "week01";
+    if (!ALL[key]) key = "week01";
     state.key = key;
-    const item = CODE[key];
+    const item = ALL[key];
+    const isAtlas = key.indexOf("atlas") === 0;
+    const ch = isAtlas ? Number(key.slice(5)) : 0;
     const week = M.weeks.find(w => "week" + String(w.n).padStart(2, "0") === key);
     const code = item.code;
     const lineCount = code.split("\n").length;
 
-    document.getElementById("codeTitle").textContent = week ? week.title : (key === "mfg_data" ? "制造业数据生成器" : "mlkit.py · 公共工具");
+    document.getElementById("codeTitle").textContent = week ? week.title : (isAtlas ? item.title : (key === "mfg_data" ? "制造业数据生成器" : "mlkit.py · 公共工具"));
     document.getElementById("codeSub").textContent = week ? "第 " + week.n + " 周 · " + week.en
-      : (key === "mfg_data" ? "贯穿 16 周的注塑质量 / 日报 / 振动合成数据" : "所有脚本共用的打印与绘图工具");
-    document.getElementById("codeFile").textContent = item.file;
+      : (isAtlas ? "199 算法图谱 · 第 " + String(ch).padStart(2, "0") + " 章参考代码" : (key === "mfg_data" ? "贯穿 16 周的注塑质量 / 日报 / 振动合成数据" : "所有脚本共用的打印与绘图工具"));
+    document.getElementById("codeFile").textContent = item.file || ("code/atlas/" + String(ch).padStart(2, "0") + ".py");
     document.getElementById("codeLines").textContent = lineCount + " 行";
     document.getElementById("codePre").innerHTML = highlight(code);
     document.getElementById("gutter").innerHTML = Array.from({ length: lineCount }, (_, i) => "<div>" + (i + 1) + "</div>").join("");
     document.getElementById("codeBody").scrollTop = 0;
 
-    const cmd = key === "mlkit" ? "python -c \"import sys; sys.path.append('code'); import mlkit; print('ok')\""
-      : "python code/" + item.file;
+    const cmd = isAtlas ? "python " + item.file
+      : (key === "mlkit" ? "python -c \"import sys; sys.path.append('code'); import mlkit; print('ok')\""
+      : "python code/" + item.file);
     document.getElementById("runCmd").textContent = cmd;
 
     const pathLink = document.getElementById("weekLink");
     const lessonLink = document.getElementById("lessonLink");
-    if (week) {
+    if (isAtlas) {
+      pathLink.style.display = "";
+      pathLink.href = "algorithms.html#cat-" + ch;
+      pathLink.textContent = "在 199 算法图谱中查看第 " + String(ch).padStart(2, "0") + " 章 →";
+      if (lessonLink) lessonLink.style.display = "none";
+    } else if (week) {
       pathLink.style.display = "";
       pathLink.href = "path.html#week-" + week.n;
       pathLink.textContent = "看第 " + week.n + " 周的任务与自查 →";
@@ -144,12 +154,12 @@
     if (history.replaceState) {
       try { history.replaceState(null, "", "#" + key); } catch (e) { /* file:// 下可能被限制 */ }
     }
-    document.title = (week ? "W" + week.n + " · " + week.title : "mlkit") + " · 代码库 · ML Atlas";
+    document.title = (week ? "W" + week.n + " · " + week.title : (isAtlas ? item.title : "mlkit")) + " · 代码库 · ML Atlas";
   }
 
   function copy() {
     const btn = document.getElementById("copyBtn");
-    const text = CODE[state.key].code;
+    const text = ALL[state.key].code;
     const done = () => {
       const old = btn.textContent;
       btn.textContent = "已复制 ✓";
@@ -174,7 +184,7 @@
   }
 
   function download() {
-    const item = CODE[state.key];
+    const item = ALL[state.key];
     const blob = new Blob([item.code], { type: "text/x-python;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -186,11 +196,16 @@
 
   function keyFromHash() {
     const h = (location.hash || "").replace("#", "").trim();
-    if (CODE[h]) return h;
+    if (ALL[h]) return h;
     const m = h.match(/^week-?(\d{1,2})$/i);
     if (m) {
       const k = "week" + String(Number(m[1])).padStart(2, "0");
-      if (CODE[k]) return k;
+      if (ALL[k]) return k;
+    }
+    const m2 = h.match(/^atlas(\d{1,2})$/i);
+    if (m2) {
+      const k2 = "atlas" + String(Number(m2[1])).padStart(2, "0");
+      if (ALL[k2]) return k2;
     }
     return null;
   }
